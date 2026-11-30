@@ -30,6 +30,7 @@ DSH（DeepSeek Harness）文档阅读插件：用 **MinerU 精准解析 API（v4
 | `search` | `query` | 字面检索（正文/表格/题注），`offset` 续读 |
 
 - 块 ID 形如 `b0012`，每块标注物理页码；正文返回有字符预算（默认 24000），截断时给 `next_block_id` 续读。
+- **LLM 阅读优化**：页眉/页脚/页码噪音块在 pages 与区间读取中默认过滤（返回 `noise_filtered` 计数，显式 `block_ids` 不过滤）；图片从结果包提取到缓存目录并给出真实绝对路径，多模态模型可用 `read_image` 查看原图；`<sub>`/`<sup>` 行内标签剥离。
 - 内容寻址缓存（`$DSH_HOME/cache/mineru-reader/`）：同一「内容 sha256 + 解析参数」不重复上传解析；并发调用共享同一次解析。
 - Token 走 DSH 凭据服务（引用名 `MINERU_API_KEY`），回退同名环境变量；每次调用重新解析，改密钥不用重启。
 - 零运行时依赖（ZIP 解包用 `node:zlib` 自实现，只解 `full.md` 与 `content_list.json`）。

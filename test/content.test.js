@@ -173,8 +173,15 @@ test('renderBlocksText 输出 Markdown（标题层级/管道表/公式/图片/�
   assert.match(all, /\| 60 \| 70 \|/)
   assert.match(all, /\| --- \| --- \|/)
   assert.match(all, /> 数据来源：教务处/)
-  // 图片 → Markdown 图片语法
-  assert.match(all, /!\[图 1 抛物线\]\(images\/a\.jpg\)/)
+  // 图片 → 提取路径的题注引用；未提取时明确标注
+  assert.match(all, /> \[图\] 图 1 抛物线（图片未提取：images\/a\.jpg）/)
   // 无 HTML 表格残留
   assert.ok(!all.includes('<table>'))
+})
+
+test('formatBlockMarkdown 图片块输出真实提取路径', () => {
+  const doc = buildDocument(SAMPLE, {})
+  doc.blocks[4].image = '/cache/mineru-reader/ab/images/a.jpg'
+  const rendered = renderBlocksText([doc.blocks[4]], {})
+  assert.match(rendered.text, /<!-- b0005 · p2 -->\n> \[图\] 图 1 抛物线（\/cache\/mineru-reader\/ab\/images\/a\.jpg）/)
 })

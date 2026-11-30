@@ -34,7 +34,8 @@
 - 仅对接 MinerU 精准解析 API v4（官方云 `https://mineru.net/api/v4`）。
 - 来源 ≤200MB、≤200 页；支持 pdf / doc / docx / ppt / pptx / xls / xlsx / 常见图片 / html。
 - 国外 URL（github、aws 等）可能因网络限制下载超时。
-- 图片块只返回题注与路径，不做图片文字识别。
+- 图片提取到缓存目录并给出真实路径（可用 read_image 查看原图）；题注文字可检索。
+- 页眉/页脚/页码块在按页与区间读取中默认过滤（`noise_filtered` 计数提示），显式 block_ids 读取不过滤。
 
 ## 配置
 
