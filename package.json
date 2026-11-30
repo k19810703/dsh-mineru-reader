@@ -55,11 +55,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://gitee.com/k19810703/dsh-mineru-reader.git"
+    "url": "git+https://github.com/k19810703/dsh-mineru-reader.git"
   },
-  "homepage": "https://gitee.com/k19810703/dsh-mineru-reader",
+  "homepage": "https://github.com/k19810703/dsh-mineru-reader",
   "bugs": {
-    "url": "https://gitee.com/k19810703/dsh-mineru-reader/issues"
+    "url": "https://github.com/k19810703/dsh-mineru-reader/issues"
   },
   "engines": {
     "node": ">=24.9.0",
