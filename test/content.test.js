@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildDocument, buildToc, normalizeBlockId, renderBlocksText, searchBlocks, selectBlocks } from '../lib/content.js'
+import { buildDocument, buildToc, htmlTableToMarkdown, normalizeBlockId, renderBlocksText, searchBlocks, selectBlocks, toMarkdownText } from '../lib/content.js'
 
 /** 覆盖真实 MinerU content_list 形态的样例（字段名来自实际解析结果）。 */
 const SAMPLE = [
@@ -126,6 +126,28 @@ test('selectBlocks 区间端点越界时裁剪而不是丢弃', () => {
   assert.deepEqual(toOnly.blocks.map((b) => b.id), ['b0001', 'b0002'])
 })
 
+test('htmlTableToMarkdown 解析与兜底', () => {
+  const md = htmlTableToMarkdown('<table><tr><th>项目</th><th>数值</th></tr><tr><td>a|b</td><td>&amp;x</td></tr></table>')
+  assert.equal(md, '| 项目 | 数值 |\n| --- | --- |\n| a\\|b | &x |')
+  // 无 <tr> 时原样返回
+  const raw = '<p>not a table</p>'
+  assert.equal(htmlTableToMarkdown(raw), raw)
+  // 行长度不齐时补空单元格
+  const ragged = htmlTableToMarkdown('<table><tr><th>a</th><th>b</th></tr><tr><td>c</td></tr></table>')
+  assert.equal(ragged, '| a | b |\n| --- | --- |\n| c |  |')
+})
+
+test('toMarkdownText 统一 Markdown 后处理', () => {
+  const raw = '前文 <sub>。</sub>后文\n\n<table><tr><th>a</th></tr><tr><td>1</td></tr></table>\n\nx<sup>2</sup>'
+  const md = toMarkdownText(raw)
+  assert.ok(!md.includes('<table>'))
+  assert.ok(!md.includes('<sub>') && !md.includes('<sup>'))
+  assert.match(md, /\| a \|/)
+  assert.match(md, /前文 。后文/)
+  assert.match(md, /x2/)
+  assert.equal(toMarkdownText(undefined), '')
+})
+
 test('renderBlocksText 预算截断与续读游标', () => {
   const doc = buildDocument(SAMPLE, {})
   const selection = selectBlocks(doc, { from: 'b0001', to: 'b0009' })
@@ -138,9 +160,21 @@ test('renderBlocksText 预算截断与续读游标', () => {
   assert.equal(full.blocks_returned, 9)
 })
 
-test('renderBlocksText 输出包含块定位前缀', () => {
+test('renderBlocksText 输出 Markdown（标题层级/管道表/公式/图片/定位注释）', () => {
   const doc = buildDocument(SAMPLE, {})
-  const selection = selectBlocks(doc, { ids: ['b0002'] })
-  const rendered = renderBlocksText(selection.blocks, {})
-  assert.match(rendered.text, /\[b0002 · p1 · H2\] 一、选择题/)
+  const all = renderBlocksText(doc.blocks, {}).text
+  // 标题 → # 层级，块定位为 HTML 注释
+  assert.match(all, /<!-- b0001 · p1 -->\n# 2026-2027 学年八年级第一学期数学期中试卷/)
+  assert.match(all, /<!-- b0002 · p1 -->\n## 一、选择题/)
+  // 公式原样（已是 $$LaTeX$$）
+  assert.match(all, /\$\$x\^2 - 1 = 0\$\$/)
+  // 表格 → Markdown 管道表 + 题注加粗 + 脚注引用
+  assert.match(all, /\*\*表 1 成绩分布\*\*/)
+  assert.match(all, /\| 60 \| 70 \|/)
+  assert.match(all, /\| --- \| --- \|/)
+  assert.match(all, /> 数据来源：教务处/)
+  // 图片 → Markdown 图片语法
+  assert.match(all, /!\[图 1 抛物线\]\(images\/a\.jpg\)/)
+  // 无 HTML 表格残留
+  assert.ok(!all.includes('<table>'))
 })

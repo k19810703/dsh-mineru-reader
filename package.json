@@ -1,6 +1,6 @@
 {
   "name": "dsh-mineru-reader",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "DSH 插件：用 MinerU 精准解析 API（v4，模型固定 vlm）解析本地文件与远程 URL，供 Agent 按证据阅读。零运行时依赖，内容寻址缓存。",
   "keywords": [
     "dsh-plugin",
