@@ -2,18 +2,6 @@
 
 DSH（DeepSeek Harness）文档阅读插件：用 **MinerU 精准解析 API（v4）** 解析本地文档与远程 URL，让 Agent 按证据阅读。模型固定 `vlm`。用于替代 `dsh-pdf-mineru`。
 
-## 为什么重写
-
-原插件 `dsh-pdf-mineru@0.2.5` 在本机频繁加载失败，根因（2026-11-30 诊断）：
-
-- 其存储锁（`ProcessLock.ensureProtocolFence`）把 `sha256(hostname)` 写入
-  `~/.dsh/cache/pdf-mineru/.process.lock` 并在每次启动时严格校验；
-- 本机未设置静态 HostName，macOS 使用 DHCP 下发的主机名，换网络即变化；
-- hostname 一变，hash 不匹配 → 启动抛 `STORAGE_LOCKED: Legacy or foreign storage lock` →
-  插件 fiber `failed`，页面显示异常。
-
-本插件**不把存储协调绑定到 hostname**，缓存只按内容寻址，无跨进程锁协议。
-
 ## 功能
 
 - `read_pdf`：读取本地文件（`file_path`，相对当前工作目录或绝对路径）或会话附件（`attachment_id`）
@@ -79,8 +67,7 @@ npm test        # node --test，27 个用例（zip/content/store/mineru 客户�
 
 ## 参考资料
 
-- [docs/mineru-api-docs.pdf](docs/mineru-api-docs.pdf)：MinerU 官方 API 文档落盘
-  （来源 <https://mineru.net/apiManage/docs>，2026-11-30 抓取，38 页）
+- MinerU 官方 API 文档：<https://mineru.net/apiManage/docs>
 - [docs/DETAIL.md](docs/DETAIL.md)：插件详情页文档
 
 ## License
