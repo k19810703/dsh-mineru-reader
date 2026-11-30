@@ -1,0 +1,74 @@
+{
+  "name": "dsh-mineru-reader",
+  "version": "0.1.0",
+  "description": "DSH 插件：用 MinerU 精准解析 API（v4，模型固定 vlm）解析本地文件与远程 URL，供 Agent 按证据阅读。零运行时依赖，内容寻址缓存。",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "mineru",
+    "pdf",
+    "ocr",
+    "document-parsing",
+    "vlm"
+  ],
+  "author": "WuHuiDong",
+  "license": "MIT",
+  "icon": "icon.svg",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./zip": "./lib/zip.js",
+    "./content": "./lib/content.js",
+    "./store": "./lib/store.js",
+    "./mineru": "./lib/mineru.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon.svg": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitee.com/k19810703/dsh-mineru-reader.git"
+  },
+  "homepage": "https://gitee.com/k19810703/dsh-mineru-reader",
+  "bugs": {
+    "url": "https://gitee.com/k19810703/dsh-mineru-reader/issues"
+  },
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.5 <0.3.0-0",
+    "@deepseek-ai/dsh-working-directory": ">=0.2.2-rc.5 <0.3.0-0",
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

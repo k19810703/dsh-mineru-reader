@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e6bb8"/>
+      <stop offset="1" stop-color="#10456f"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="url(#bg)"/>
+  <!-- 文档页 -->
+  <path d="M38 22 h36 l18 18 v66 a4 4 0 0 1 -4 4 H38 a4 4 0 0 1 -4 -4 V26 a4 4 0 0 1 4 -4 z" fill="#f5f9ff"/>
+  <path d="M74 22 v14 a4 4 0 0 0 4 4 h14 z" fill="#c9dcf0"/>
+  <!-- 文本行 -->
+  <rect x="44" y="50" width="34" height="5" rx="2.5" fill="#7fa8cf"/>
+  <rect x="44" y="62" width="44" height="5" rx="2.5" fill="#7fa8cf"/>
+  <rect x="44" y="74" width="26" height="5" rx="2.5" fill="#7fa8cf"/>
+  <!-- 放大镜（证据核对） -->
+  <circle cx="88" cy="88" r="16" fill="none" stroke="#ffd166" stroke-width="7"/>
+  <line x1="99" y1="99" x2="112" y2="112" stroke="#ffd166" stroke-width="8" stroke-linecap="round"/>
+</svg>

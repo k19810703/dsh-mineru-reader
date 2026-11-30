@@ -1,0 +1,18 @@
+# dsh bundle layer：把 dsh-mineru-reader 插件行插入 profile 组合。
+# 首次安装的组合默认值；后续修改由 DSH 设置服务持久化。
+- insert:
+    - id: mineru-reader
+      name: 'dsh-mineru-reader'
+      config:
+        baseURL: 'https://mineru.net/api/v4'
+        apiKeyEnv: 'MINERU_API_KEY'
+        language: 'ch'
+        enableFormula: true
+        enableTable: true
+        isOcr: false
+        requestTimeoutMs: 60000
+        pollIntervalMs: 3000
+        pollTimeoutMs: 600000
+        maxCharsPerCall: 24000
+        maxTocEntries: 300
+        maxSearchHits: 50
