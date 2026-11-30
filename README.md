@@ -48,12 +48,24 @@ DSH（DeepSeek Harness）文档阅读插件：用 **MinerU 精准解析 API（v4
 dsh plugin --profile web add link:/Users/wuhuidong/Documents/Workspace/dsh-mineru-reader
 ```
 
-Token 获取：mineru.net → API 管理 → 创建 Token；在 DSH 设置中保存到凭据 `MINERU_API_KEY`。
+## 首次使用引导（新用户填 API Key）
+
+三层引导，覆盖从安装到首次解析：
+
+1. **启用引导**：Plugins 页面启用本插件后立即出现引导条，提示需要配置 API Token，一键跳到插件详情页。
+2. **设置页**（Plugins → dsh-mineru-reader →「服务与凭据」）：
+   - Token 状态灯：已配置/未配置、来源、掩码预览（永不显示完整值）
+   - Token 输入框（password）+ 保存 / 清除，保存走 DSH 凭据服务（`~/.dsh/.credentials.yaml`，0600），下次调用即生效
+   - **测试连接**：区分「Token 有效」「Token 无效/过期（A0202/A0211）」「服务不可达」
+   - 设置接口只接受回环地址的同源请求（非回环 Host、跨源 Origin 一律 403）
+3. **工具错误兜底**：未配置 Token 时 `read_pdf` / `read_url` 返回带完整步骤的 `NO_TOKEN` 结构化错误，模型会把指引转述给用户。
+
+Token 获取：mineru.net → 登录 → API 管理 → 创建 Token。
 
 ## 开发
 
 ```sh
-npm test        # node --test，26 个用例（zip/content/store/mineru 客户端）
+npm test        # node --test，27 个用例（zip/content/store/mineru 客户端）
 ```
 
 - `lib/mineru.js`：v4 API 客户端（URL 提交 / 批量上传 / 轮询 / 下载），fetch 可注入
@@ -61,6 +73,8 @@ npm test        # node --test，26 个用例（zip/content/store/mineru 客户�
 - `lib/content.js`：content_list → 块模型 / 目录 / 检索 / 分段阅读（纯函数）
 - `lib/store.js`：内容寻址缓存
 - `lib/index.js`：cordis 插件与两个工具注册
+- `lib/settings-api.js`：设置页回环 HTTP API（凭据读写 / 连接测试）
+- `lib/client.js`：Web 客户端（设置卡片 + 启用引导，双语）
 
 ## 参考资料
 

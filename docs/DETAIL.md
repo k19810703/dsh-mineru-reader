@@ -19,6 +19,16 @@
 
 块 ID 形如 `b0012`，每块标注物理页码；正文返回有字符预算（默认 24000），截断时返回 `next_block_id` 续读。
 
+## 首次配置（API Key）
+
+打开 **Plugins / 插件 → dsh-mineru-reader**，在「服务与凭据」卡片中：
+
+1. 到 [mineru.net](https://mineru.net) 登录 → API 管理 → 创建 Token（`sk-` 开头）。
+2. 粘贴到 Token 输入框，点 **保存**。Token 由 DSH 凭据服务保管（不写入插件配置），下次调用即生效。
+3. 点 **测试连接** 确认 Token 有效。
+
+界面只显示 Token 的掩码预览与配置状态，永不显示完整值；也可随时**清除**已保存的 Token（环境变量回退随之生效）。设置接口仅接受回环地址的同源请求。
+
 ## 限制
 
 - 仅对接 MinerU 精准解析 API v4（官方云 `https://mineru.net/api/v4`）。
