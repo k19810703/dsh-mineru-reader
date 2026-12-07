@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "MinerU document reader",
-    "description": "Parses local documents and remote URLs with the MinerU precise API (v4, vlm model) for evidence-based reading: table of contents, block reading, page reading, and literal search, with content-addressed caching.",
+    "description": "Parses local documents, local images, and remote URLs with the MinerU precise API (v4, vlm model) for evidence-based reading: table of contents, block reading, page reading, and literal search, with content-addressed caching.",
     "detail": "docs/DETAIL.md"
   }
 }

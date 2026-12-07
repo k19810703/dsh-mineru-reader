@@ -5,6 +5,7 @@ DSH（DeepSeek Harness）文档阅读插件：用 **MinerU 精准解析 API（v4
 ## 功能
 
 - `read_pdf`：读取本地文件（`file_path`，相对当前工作目录或绝对路径）或会话附件（`attachment_id`）
+- `parse_image`：解析本地图片（`file_path` 或 `attachment_id`），把图中文字、表格、公式识别成 Markdown；只接受 png/jpg/jpeg/jp2/webp/gif/bmp
 - `read_url`：读取远程 URL（MinerU 服务端下载；`refresh: true` 绕过缓存）
 
 共用读取视图：
@@ -28,7 +29,7 @@ DSH（DeepSeek Harness）文档阅读插件：用 **MinerU 精准解析 API（v4
 - 仅对接 MinerU 精准解析 API v4（官方云）；不支持自部署 3.x/4.x（原插件的三 Provider 结构已裁剪）。
 - 模型固定 `vlm`；解析参数（OCR/公式/表格/语言）在插件配置，不由工具参数切换。
 - 来源 ≤200MB、≤200 页；支持 pdf / doc / docx / ppt / pptx / xls / xlsx / 常见图片 / html。
-- 图片块只返回题注与路径，不做图片文字识别；无本地原页渲染核对（不在 v1 范围）。
+- 图片块只返回题注与路径，不做图片文字识别（文档内的插图如此）；整张图片文件交给 `parse_image` 时走同一套 vlm 解析，会识别其中文字。
 - 同步等待解析（无后台任务）；大文档解析可能耗时数分钟。
 
 ## 安装
@@ -54,14 +55,15 @@ Token 获取：mineru.net → 登录 → API 管理 → 创建 Token。
 ## 开发
 
 ```sh
-npm test        # node --test，27 个用例（zip/content/store/mineru 客户端）
+npm test        # node --test，35 个用例（zip/content/store/sources/mineru 客户端）
 ```
 
 - `lib/mineru.js`：v4 API 客户端（URL 提交 / 批量上传 / 轮询 / 下载），fetch 可注入
 - `lib/zip.js`：最小 ZIP 解包（stored/deflate，兼容数据描述符）
 - `lib/content.js`：content_list → 块模型 / 目录 / 检索 / 分段阅读（纯函数）
 - `lib/store.js`：内容寻址缓存
-- `lib/index.js`：cordis 插件与两个工具注册
+- `lib/sources.js`：来源扩展名分类（文档 / 图片 / 不支持），纯函数
+- `lib/index.js`：cordis 插件与三个工具注册
 - `lib/settings-api.js`：设置页回环 HTTP API（凭据读写 / 连接测试）
 - `lib/client.js`：Web 客户端（设置卡片 + 启用引导，双语）
 

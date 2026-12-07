@@ -7,9 +7,10 @@
 | 工具 | 用途 |
 | --- | --- |
 | `read_pdf` | 读取本地文件（`file_path`，相对当前工作目录或绝对路径）或会话附件（`attachment_id`） |
+| `parse_image` | 解析本地图片（`file_path` 或 `attachment_id`），把图中文字、表格、公式识别成 Markdown；仅接受 png/jpg/jpeg/jp2/webp/gif/bmp |
 | `read_url` | 读取远程 URL（MinerU 服务端下载，需带正确扩展名；`refresh: true` 绕过缓存） |
 
-两个工具共用同一套读取视图：
+三个工具共用同一套读取视图：
 
 - `view: "overview"`（默认）：页数、块构成、目录预览
 - `view: "toc"`：完整目录（`offset` 续读）

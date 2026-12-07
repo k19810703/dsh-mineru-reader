@@ -21,7 +21,8 @@ DSH（DeepSeek Harness）插件 `dsh-mineru-reader`：用 **MinerU 精准解析 
 | `lib/zip.js` | 最小 ZIP 解包 | **零依赖**（node:zlib）；中央目录尺寸是权威值（兼容数据描述符）；只解 full.md / content_list.json / images |
 | `lib/content.js` | content_list → 块模型 / 目录 / 检索 / 分段阅读 | 纯函数，可脱离 DSH 单测；**输出必须是纯 Markdown**（见下） |
 | `lib/store.js` | 内容寻址缓存 | 身份 = sha256(来源 + 解析参数)；`doc.json` 最后写（完整性标记）；**绝不绑定 hostname**（原插件死因） |
-| `lib/index.js` | cordis 插件 + 两个工具 + 视图逻辑 | 失败返回结构化错误对象（`{ok:false, error, code}`），不抛异常中断对话 |
+| `lib/sources.js` | 来源扩展名分类 | 纯函数；`classifyPath` → `image` / `document` / `undefined`，是唯一扩展名白名单（`read_pdf` 收 any，`parse_image` 只收 image） |
+| `lib/index.js` | cordis 插件 + 三个工具 + 视图逻辑 | 失败返回结构化错误对象（`{ok:false, error, code}`），不抛异常中断对话；三个工具共用 `ensureDocument`/`applyView`，只差来源与扩展名校验 |
 | `lib/settings-api.js` | 设置页回环 HTTP API | 见"安全"节 |
 | `lib/client.js` | Web 设置卡片 + 启用引导 | ModuleLoader 格式（`window.__ModuleLoader__.load`）；React 来自浏览器模块表，**不要引入 React 依赖** |
 
@@ -42,11 +43,11 @@ DSH（DeepSeek Harness）插件 `dsh-mineru-reader`：用 **MinerU 精准解析 
 ## 开发流程
 
 ```sh
-npm test                # node --test，30 个用例，全绿才能提交
+npm test                # node --test，35 个用例，全绿才能提交
 node --check lib/*.js   # 语法
 ```
 
-- 改完代码让宿主生效：`plugin_manager` 先 `set_plugin enabled:false` 再 `enabled:true`（**无需重启 dsh web**）；package.json 结构性变更（exports/client 声明等）才需要 remove_bundle + install_bundle
+- 改完代码让宿主生效：`plugin_manager` 先 `set_plugin enabled:false` 再 `enabled:true`（**无需重启 dsh web**）；package.json 结构性变更（exports/client 声明等）才需要 remove_bundle + install_bundle（本次新增 `exports["./sources"]` 属结构性变更）
 - 安装：`dsh plugin --profile web add link:/Users/wuhuidong/Documents/Workspace/dsh-mineru-reader`
 
 ### 端到端验证（改阅读逻辑后要做）
